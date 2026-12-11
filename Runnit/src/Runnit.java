@@ -22,3 +22,30 @@ public class Runnit {
             this.correctAction = correctAction;
             this.wrongAction = wrongAction;
         }
+ //OVERLOADED CONSTRUCTOR
+        GameEvent(String description) {
+            this(description, "Choose the correct action",
+                 "Choose the wrong action");
+        }
+
+        public String getDescription() {
+            return description;
+        }
+
+        public String getCorrectAction() {
+            return correctAction;
+        }
+
+        public String getWrongAction() {
+            return wrongAction;
+        }
+
+        //METHOD OVERLOADING
+        public void showEvent() {
+            System.out.println("\n" + description);
+        }
+
+        public void showEvent(String message) {
+            System.out.println("\n" + message + description);
+        }
+    }
