@@ -17,15 +17,16 @@ public class Runnit {
 
         // CONSTRUCTOR
         GameEvent(String description, String correctAction,
-                  String wrongAction) {
+                String wrongAction) {
             this.description = description;
             this.correctAction = correctAction;
             this.wrongAction = wrongAction;
         }
- //OVERLOADED CONSTRUCTOR
+
+        // OVERLOADED CONSTRUCTOR
         GameEvent(String description) {
             this(description, "Choose the correct action",
-                 "Choose the wrong action");
+                    "Choose the wrong action");
         }
 
         public String getDescription() {
@@ -40,7 +41,7 @@ public class Runnit {
             return wrongAction;
         }
 
-        //METHOD OVERLOADING
+        // METHOD OVERLOADING
         public void showEvent() {
             System.out.println("\n" + description);
         }
@@ -49,3 +50,25 @@ public class Runnit {
             System.out.println("\n" + message + description);
         }
     }
+
+    // THE INHERITANCE
+    static class RoadEvent extends GameEvent {
+
+        RoadEvent(String description, String correctAction,
+                  String wrongAction) {
+            super(description, correctAction, wrongAction);
+        }
+
+        // METHOD OVERRIDING
+        @Override
+        public boolean play() {
+
+            showEvent("EVENT: ");
+
+            String[] actions = {
+                getCorrectAction(),
+                getWrongAction(),
+                "Gamble and leave it to luck"
+            };
+
+            int[] results = {1, 2, 3};
