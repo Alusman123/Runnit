@@ -55,7 +55,7 @@ public class Runnit {
     static class RoadEvent extends GameEvent {
 
         RoadEvent(String description, String correctAction,
-                  String wrongAction) {
+                String wrongAction) {
             super(description, correctAction, wrongAction);
         }
 
@@ -66,15 +66,15 @@ public class Runnit {
             showEvent("EVENT: ");
 
             String[] actions = {
-                getCorrectAction(),
-                getWrongAction(),
-                "Gamble and leave it to luck"
+                    getCorrectAction(),
+                    getWrongAction(),
+                    "Gamble and leave it to luck"
             };
 
-            int[] results = {1, 2, 3};
+            int[] results = { 1, 2, 3 };
             // Randomize the choices
             for (int i = 0; i < actions.length; i++) {
-                int random = (int)(Math.random() * actions.length);
+                int random = (int) (Math.random() * actions.length);
 
                 String tempAction = actions[i];
                 actions[i] = actions[random];
@@ -99,3 +99,46 @@ public class Runnit {
             } else if (result == 2) {
                 System.out.println("\nWrong move! You failed!");
                 return false;
+            }
+        }
+    }
+
+    // QUIZ CLASS
+    static class QuizQuestion {
+
+        private String question;
+        private String[] choices;
+        private int correctAnswer;
+
+        QuizQuestion(String question, String[] choices,
+                int correctAnswer) {
+            this.question = question;
+            this.choices = choices;
+            this.correctAnswer = correctAnswer;
+        }
+
+        public boolean ask() {
+
+            System.out.println("\n========== JAVA QUIZ ==========");
+            System.out.println(question);
+
+            for (int i = 0; i < choices.length; i++) {
+                System.out.println((i + 1) + ". " + choices[i]);
+            }
+
+            int answer = getChoice("Your answer: ", 1, choices.length);
+
+            if (answer == correctAnswer) {
+                System.out.println("\nCorrect answer! Stage cleared!");
+                return true;
+            } else {
+                System.out.println("\nWrong answer! You must restart the game!");
+                return false;
+            }
+        }
+}
+
+// STAGE CLASS
+static class Stage {
+
+private int stageNumber;
