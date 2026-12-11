@@ -72,3 +72,30 @@ public class Runnit {
             };
 
             int[] results = {1, 2, 3};
+            // Randomize the choices
+            for (int i = 0; i < actions.length; i++) {
+                int random = (int)(Math.random() * actions.length);
+
+                String tempAction = actions[i];
+                actions[i] = actions[random];
+                actions[random] = tempAction;
+
+                int tempResult = results[i];
+                results[i] = results[random];
+                results[random] = tempResult;
+            }
+
+            for (int i = 0; i < actions.length; i++) {
+                System.out.println((i + 1) + ". " + actions[i]);
+            }
+
+            int choice = getChoice("Choose your action: ", 1, 3);
+            int result = results[choice - 1];
+
+            if (result == 1) {
+                System.out.println("\nCorrect move! You survived!");
+                return true;
+
+            } else if (result == 2) {
+                System.out.println("\nWrong move! You failed!");
+                return false;
